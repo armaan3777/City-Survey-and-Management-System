@@ -1,0 +1,336 @@
+
+/* Program Name: City Survey and Management System - Pune Theme */
+
+:root {
+    --primary: #0755a6;
+    --dark-blue: #062653;
+    --navy: #041d42;
+    --yellow: #ffc928;
+    --light-bg: #f2f7ff;
+    --text-dark: #102e59;
+}
+
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Navigation */
+.navbar {
+    background: linear-gradient(90deg, #041d42, #073b7b);
+    padding: 16px 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: bold;
+    font-size: 23px;
+}
+
+.navbar .nav-link {
+    color: white !important;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.navbar .nav-link:hover {
+    color: var(--yellow) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 470px;
+    padding: 90px 7%;
+    color: white;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(54, 143, 230, 0.5), transparent 35%),
+        linear-gradient(115deg, #041d42, #0755a6 65%, #1684d6);
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: -100px;
+    bottom: -250px;
+    border: 35px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+}
+
+.hero-section h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 750px;
+}
+
+.hero-section h1 span {
+    color: var(--yellow);
+}
+
+.hero-section p {
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.hero-section .btn {
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin: 8px 8px 0 0;
+}
+
+.hero-section .btn-primary {
+    background: #0875ed;
+    border: none;
+}
+
+.hero-section .btn-outline-light {
+    border: 2px solid white;
+}
+
+/* Section headings */
+.section-heading {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 17px;
+    color: #526782;
+    margin-bottom: 35px;
+}
+
+/* About Section */
+.about-section {
+    padding: 65px 5%;
+    background: white;
+}
+
+.about-box {
+    background: #edf4ff;
+    padding: 25px;
+    border-radius: 18px;
+    height: 100%;
+    border: 1px solid #dce9fa;
+    transition: 0.3s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,50,100,0.12);
+}
+
+.about-box h4 {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Features */
+.feature-section {
+    padding: 60px 5%;
+    background: #f2f7ff;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid #dce8f7;
+    border-radius: 18px;
+    padding: 28px 20px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,40,90,0.08);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,40,90,0.15);
+}
+
+.feature-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dcecff;
+    color: var(--primary);
+    font-size: 35px;
+}
+
+.feature-card h4 {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--dark-blue);
+}
+
+/* Call to Action */
+.cta-section {
+    padding: 45px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(110deg, #0755a6, #041d42);
+}
+
+.cta-section h2 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.cta-section p {
+    font-size: 17px;
+}
+
+.cta-section .btn {
+    padding: 12px 27px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin: 6px;
+}
+
+.cta-section .btn-primary {
+    background: var(--yellow);
+    color: #102e59;
+    border: none;
+}
+
+/* Footer */
+footer {
+    background: #031a38;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 65px 25px;
+        min-height: 400px;
+    }
+
+    .hero-section h1 {
+        font-size: 38px;
+    }
+
+    .section-heading {
+        font-size: 28px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+    }
+}
+
+/* Program Name: City Survey - Modern Sidebar Styling */
+
+.admin-sidebar {
+    background: linear-gradient(180deg, #08264d, #061b38);
+    min-height: calc(100vh - 56px);
+    padding: 25px 14px;
+    border-right: 1px solid #17385f;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-heading {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 12px 10px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+    margin-bottom: 18px;
+}
+
+.sidebar-label {
+    color: #8fa9c9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 18px 10px 8px;
+}
+
+.admin-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d5e2f2 !important;
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.admin-menu-link i {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+}
+
+.admin-menu-link:hover {
+    background: rgba(255,255,255,0.10);
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+.admin-menu-link.active {
+    background: linear-gradient(90deg, #1675d1, #268eea);
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+    color: #d5e2f2;
+    font-size: 12px;
+}
+
+.sidebar-footer i {
+    color: #54b5ff;
+    margin-right: 5px;
+}
+
+.sidebar-footer small {
+    display: block;
+    color: #8fa9c9;
+    margin-top: 5px;
+}
+
+/* Mobile Sidebar */
+@media (max-width: 767px) {
+    .admin-sidebar {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .admin-menu-link {
+        padding: 12px;
+    }
+
+    .sidebar-footer {
+        margin-top: 20px;
+    }
+}

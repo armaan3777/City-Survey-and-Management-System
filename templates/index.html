@@ -1,0 +1,500 @@
+
+<!-- Program Name: City Survey and Management System - Modern Dynamic Homepage -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>City Survey and Management System | Pune</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ==============================
+         NAVIGATION BAR
+    =============================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               href="{{ url_for('home') }}">
+                City Survey Portal
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="{{ url_for('home') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">
+                            Features
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                    {% if session.get('user_id') %}
+
+                        <li class="nav-item ms-lg-3">
+                            <span class="navbar-text text-white">
+                                Welcome, {{ session.get('full_name') }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item ms-lg-3">
+
+                            {% if session.get('role') == 'admin' %}
+
+                                <a href="{{ url_for('admin_dashboard') }}"
+                                   class="btn btn-light btn-sm">
+                                    Admin Dashboard
+                                </a>
+
+                            {% else %}
+
+                                <a href="{{ url_for('citizen_dashboard') }}"
+                                   class="btn btn-light btn-sm">
+                                    Citizen Dashboard
+                                </a>
+
+                            {% endif %}
+
+                        </li>
+
+                        <li class="nav-item ms-lg-2">
+                            <a href="{{ url_for('logout') }}"
+                               class="btn btn-outline-light btn-sm">
+                                Logout
+                            </a>
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item ms-lg-3">
+                            <a href="{{ url_for('login') }}"
+                               class="btn btn-outline-light btn-sm">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item ms-lg-2">
+                            <a href="{{ url_for('register') }}"
+                               class="btn btn-light btn-sm">
+                                Register
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ==============================
+         HERO SECTION
+    =============================== -->
+
+    <section class="hero-section text-center">
+
+        <div class="container">
+
+            {% if session.get('user_id') %}
+
+                <h1>
+                    Welcome, {{ session.get('full_name') }}!
+                </h1>
+
+                {% if session.get('role') == 'admin' %}
+
+                    <h3>City Administration Portal</h3>
+
+                    <p>
+                        Manage city information, survey records,
+                        localities, public facilities, citizen
+                        feedback and reports through one platform.
+                    </p>
+
+                    <div class="mt-4">
+
+                        <a href="{{ url_for('admin_dashboard') }}"
+                           class="btn btn-light btn-lg">
+                            Go to Dashboard
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    <h3>Welcome to Pune City Survey Portal</h3>
+
+                    <p>
+                        Your participation helps improve Pune.
+                        Explore the portal, share your feedback
+                        and stay connected with city development.
+                    </p>
+
+                    <div class="mt-4">
+
+                        <a href="{{ url_for('citizen_dashboard') }}"
+                           class="btn btn-light btn-lg me-2 mb-2">
+                            My Dashboard
+                        </a>
+
+                        <a href="{{ url_for('citizen_feedback') }}"
+                           class="btn btn-warning btn-lg mb-2">
+                            Submit Feedback
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <h1>City Survey and Management System</h1>
+
+                <h3>Building a Better Pune Together</h3>
+
+                <p>
+                    A centralized platform to collect, manage
+                    and analyze sample city information.
+                    Promoting better planning, transparency
+                    and citizen participation.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="{{ url_for('register') }}"
+                       class="btn btn-light btn-lg me-2 mb-2">
+                        Get Started
+                    </a>
+
+                    <a href="#about"
+                       class="btn btn-outline-light btn-lg mb-2">
+                        Learn More
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         ABOUT SECTION
+    =============================== -->
+
+    <section class="about-section" id="about">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-heading">
+                    About Our Project
+                </h2>
+
+                <p class="section-subtitle">
+                    A digital platform designed to simplify
+                    city survey management and support
+                    informed urban development.
+                </p>
+
+            </div>
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-lg-6">
+
+                    <div class="about-box">
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            The City Survey and Management System
+                            is an academic project focused on
+                            organizing sample information about
+                            Pune city.
+                        </p>
+
+                        <p class="mt-3">
+                            It provides a centralized environment
+                            for managing city records, monitoring
+                            survey information and handling
+                            citizen feedback.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="about-box">
+
+                        <h3>Our Objective</h3>
+
+                        <p>
+                            To develop a user-friendly web-based
+                            application that helps administrators
+                            maintain organized city information.
+                        </p>
+
+                        <p class="mt-3">
+                            The system aims to improve data
+                            accessibility, simplify record
+                            management and support better
+                            decision-making.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FEATURES SECTION
+    =============================== -->
+
+    <section class="feature-section" id="features">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-heading">
+                    Platform Features
+                </h2>
+
+                <p class="section-subtitle">
+                    Explore the key capabilities of the
+                    City Survey and Management System.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Feature 1 -->
+                <div class="col-md-4">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            &#128202;
+                        </div>
+
+                        <h4>Smart Data Management</h4>
+
+                        <p>
+                            Maintain organized city records,
+                            manage localities and store
+                            survey information in a centralized
+                            database.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+                <div class="col-md-4">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            &#128101;
+                        </div>
+
+                        <h4>Citizen Participation</h4>
+
+                        <p>
+                            Enable citizens to share feedback,
+                            submit complaints and track
+                            the status of their submissions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+                <div class="col-md-4">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            &#128200;
+                        </div>
+
+                        <h4>Reports and Analytics</h4>
+
+                        <p>
+                            Generate structured reports and
+                            view organized information to
+                            support administrative decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         CALL TO ACTION
+    =============================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            {% if session.get('user_id') %}
+
+                <h2>Explore Your City Survey Portal</h2>
+
+                <p>
+                    Access your account and explore the
+                    available portal services.
+                </p>
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a href="{{ url_for('admin_dashboard') }}"
+                       class="btn btn-light btn-lg">
+                        Open Admin Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('citizen_dashboard') }}"
+                       class="btn btn-light btn-lg">
+                        Open Citizen Dashboard
+                    </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <h2>Be a Part of a Better Pune</h2>
+
+                <p>
+                    Join the portal and participate in
+                    improving city information and services.
+                </p>
+
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-light btn-lg me-2">
+                    Register Now
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="btn btn-outline-light btn-lg">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer id="contact">
+
+        <div class="container text-center">
+
+            <h5 class="fw-bold mb-3">
+                City Survey and Management System
+            </h5>
+
+            <p>
+                Academic Project | Pune, Maharashtra, India
+            </p>
+
+            <p class="mt-3">
+                Designed to support organized city
+                information and better urban management.
+            </p>
+
+            <hr class="border-secondary">
+
+            <p>
+                &copy; 2026 City Survey and Management System.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

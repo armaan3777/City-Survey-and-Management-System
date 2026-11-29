@@ -1,0 +1,469 @@
+
+<!-- Program Name: Citizen My Complaints with Statistics -->
+
+{% extends "base.html" %}
+
+{% block title %}My Complaints | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<style>
+    .complaints-header {
+        background: linear-gradient(135deg, #0d6efd, #073b8c);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .complaints-header p {
+        color: rgba(255,255,255,0.85);
+        margin-bottom: 0;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        transition: 0.25s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .stat-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 800;
+        margin: 12px 0 3px;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .stat-total .stat-icon {
+        background: #e8f1ff;
+        color: #0d6efd;
+    }
+
+    .stat-pending .stat-icon {
+        background: #fff4d6;
+        color: #d99a00;
+    }
+
+    .stat-resolved .stat-icon {
+        background: #e5f7ed;
+        color: #198754;
+    }
+
+    .stat-total .stat-number { color: #0d6efd; }
+    .stat-pending .stat-number { color: #d99a00; }
+    .stat-resolved .stat-number { color: #198754; }
+
+    .complaints-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        overflow: hidden;
+    }
+
+    .complaints-card-header {
+        padding: 21px 24px;
+        background: #f0f6ff;
+        border-bottom: 1px solid #e2eaf5;
+    }
+
+    .complaints-card-header h5 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-bottom: 4px;
+    }
+
+    .complaints-table {
+        margin-bottom: 0;
+        min-width: 900px;
+    }
+
+    .complaints-table thead th {
+        background: #eaf2ff;
+        color: #174477;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 15px 13px;
+        white-space: nowrap;
+        border-bottom: 1px solid #dbe6f5;
+    }
+
+    .complaints-table tbody td {
+        padding: 14px 13px;
+        color: #475569;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .complaints-table tbody tr:hover {
+        background: #f7faff;
+    }
+
+    .complaint-id {
+        color: #0d6efd;
+        font-weight: 750;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-progress {
+        background: #cff4fc;
+        color: #055160;
+    }
+
+    .status-resolved {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-other {
+        background: #e2e3e5;
+        color: #41464b;
+    }
+
+    .status-guide {
+        background: #f8fafc;
+        border: 1px solid #e8edf5;
+        border-radius: 13px;
+        padding: 21px;
+        margin-top: 24px;
+    }
+
+    .status-guide h6 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-bottom: 17px;
+    }
+
+    .guide-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .guide-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .empty-state i {
+        font-size: 48px;
+        color: #93baf0;
+    }
+
+    .empty-state h5 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-top: 15px;
+    }
+
+    .page-btn {
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-weight: 650;
+    }
+
+    @media(max-width: 576px) {
+        .complaints-header {
+            padding: 22px 18px;
+        }
+
+        .stat-card {
+            padding: 18px;
+        }
+
+        .stat-number {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="complaints-header">
+        <h2 class="fw-bold mb-2">
+            <i class="bi bi-clipboard-check-fill me-2"></i>
+            My Complaints
+        </h2>
+
+        <p>
+            Track your submitted complaints and stay updated
+            on their progress.
+        </p>
+    </div>
+
+    <!-- Complaint Statistics -->
+    <h5 class="fw-bold mb-3" style="color:#073b8c;">
+        <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+        Complaint Overview
+    </h5>
+
+    <div class="row g-3 mb-4">
+
+        <!-- Total Complaints -->
+        <div class="col-md-4">
+            <div class="stat-card stat-total">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Total Complaints</span>
+                    <div class="stat-icon">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">
+                    {{ statistics.total_complaints }}
+                </h2>
+
+                <small class="text-muted">All submitted complaints</small>
+            </div>
+        </div>
+
+        <!-- Pending Complaints -->
+        <div class="col-md-4">
+            <div class="stat-card stat-pending">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Pending Complaints</span>
+                    <div class="stat-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">
+                    {{ statistics.pending_complaints }}
+                </h2>
+
+                <small class="text-muted">Awaiting administrative action</small>
+            </div>
+        </div>
+
+        <!-- Resolved Complaints -->
+        <div class="col-md-4">
+            <div class="stat-card stat-resolved">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="stat-label">Resolved Complaints</span>
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                </div>
+
+                <h2 class="stat-number">
+                    {{ statistics.resolved_complaints }}
+                </h2>
+
+                <small class="text-muted">Successfully completed complaints</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Submitted Complaints -->
+    <div class="complaints-card mt-4">
+
+        <div class="complaints-card-header">
+            <h5>
+                <i class="bi bi-list-check me-2"></i>
+                My Submitted Complaints
+            </h5>
+
+            <small class="text-muted">
+                View complaint details and current status.
+            </small>
+        </div>
+
+        <div class="card-body p-0">
+
+            {% if complaints %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle complaints-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Locality</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for complaint in complaints %}
+
+                        <tr>
+                            <td>
+                                <span class="complaint-id">
+                                    #{{ complaint.feedback_id }}
+                                </span>
+                            </td>
+
+                            <td class="fw-semibold text-dark">
+                                {{ complaint.subject }}
+                            </td>
+
+                            <td>
+                                {{ complaint.category }}
+                            </td>
+
+                            <td>
+                                <i class="bi bi-geo-alt text-primary me-1"></i>
+                                {{ complaint.locality_name }}
+                            </td>
+
+                            <td style="min-width:180px; max-width:260px;">
+                                {{ complaint.message }}
+                            </td>
+
+                            <td>
+                                {% if complaint.status == 'Pending' %}
+                                    <span class="status-badge status-pending">
+                                        <i class="bi bi-clock me-1"></i>
+                                        Pending
+                                    </span>
+
+                                {% elif complaint.status == 'In Progress' %}
+                                    <span class="status-badge status-progress">
+                                        <i class="bi bi-arrow-repeat me-1"></i>
+                                        In Progress
+                                    </span>
+
+                                {% elif complaint.status == 'Resolved' %}
+                                    <span class="status-badge status-resolved">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Resolved
+                                    </span>
+
+                                {% else %}
+                                    <span class="status-badge status-other">
+                                        {{ complaint.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td style="white-space:nowrap;">
+                                {{ complaint.created_at.strftime('%d-%m-%Y %I:%M %p') }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <!-- Empty State -->
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+
+                <h5>No Complaints Submitted Yet</h5>
+
+                <p class="text-muted">
+                    You have not submitted any complaints or suggestions.
+                    Use the button below to submit your first feedback.
+                </p>
+
+                <a href="{{ url_for('citizen_feedback') }}"
+                   class="btn btn-primary page-btn mt-2">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Submit New Feedback
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Complaint Status Guide -->
+    <div class="status-guide">
+
+        <h6>
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Complaint Status Guide
+        </h6>
+
+        <div class="guide-item">
+            <span class="status-badge status-pending">Pending</span>
+            <span>Your complaint has been received and is awaiting administrative action.</span>
+        </div>
+
+        <div class="guide-item">
+            <span class="status-badge status-progress">In Progress</span>
+            <span>Your complaint is currently being reviewed or addressed.</span>
+        </div>
+
+        <div class="guide-item">
+            <span class="status-badge status-resolved">Resolved</span>
+            <span>Your complaint has been marked as completed.</span>
+        </div>
+
+    </div>
+
+    <!-- Page Actions -->
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-3">
+
+        <a href="{{ url_for('citizen_feedback') }}"
+           class="btn btn-primary page-btn">
+            <i class="bi bi-plus-circle me-2"></i>
+            Submit New Feedback
+        </a>
+
+        <a href="{{ url_for('citizen_dashboard') }}"
+           class="btn btn-outline-secondary page-btn">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

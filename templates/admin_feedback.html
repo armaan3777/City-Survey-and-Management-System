@@ -1,0 +1,565 @@
+
+<!-- Program Name: Admin Feedback Management Page -->
+
+{% extends "base.html" %}
+
+{% block title %}Citizen Feedback Management | City Survey{% endblock %}
+
+{% block content %}
+
+<style>
+    .feedback-page {
+        padding: 10px 5px 25px;
+    }
+
+    .feedback-header {
+        background: linear-gradient(135deg, #0d6efd, #073b8c);
+        color: white;
+        padding: 28px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .feedback-header h2 {
+        font-weight: 750;
+        margin-bottom: 7px;
+    }
+
+    .feedback-header p {
+        color: rgba(255,255,255,0.85);
+        margin-bottom: 0;
+    }
+
+    .summary-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        padding: 21px;
+        height: 100%;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        transition: 0.2s ease;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+    }
+
+    .summary-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .summary-label {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .summary-number {
+        font-size: 29px;
+        font-weight: 800;
+        margin: 12px 0 0;
+    }
+
+    .summary-total .summary-icon {
+        background: #e8f1ff;
+        color: #0d6efd;
+    }
+
+    .summary-pending .summary-icon {
+        background: #fff4d6;
+        color: #d99a00;
+    }
+
+    .summary-resolved .summary-icon {
+        background: #e5f7ed;
+        color: #198754;
+    }
+
+    .summary-total .summary-number { color: #0d6efd; }
+    .summary-pending .summary-number { color: #d99a00; }
+    .summary-resolved .summary-number { color: #198754; }
+
+    .feedback-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(0,45,100,0.05);
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+
+    .feedback-card-header {
+        background: #f0f6ff;
+        padding: 21px 24px;
+        border-bottom: 1px solid #e2eaf5;
+    }
+
+    .feedback-card-header h5 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+    .feedback-table {
+        margin-bottom: 0;
+        min-width: 1150px;
+    }
+
+    .feedback-table thead th {
+        background: #eaf2ff;
+        color: #073b8c;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 15px 13px;
+        white-space: nowrap;
+        border-bottom: 1px solid #dbe6f5;
+    }
+
+    .feedback-table tbody td {
+        padding: 14px 13px;
+        font-size: 13px;
+        color: #475569;
+        vertical-align: middle;
+    }
+
+    .feedback-table tbody tr:hover {
+        background: #f5f8ff;
+    }
+
+    .feedback-id {
+        color: #0d6efd;
+        font-weight: 750;
+    }
+
+    .role-badge {
+        display: inline-block;
+        background: #e8f1ff;
+        color: #084298;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-weight: 650;
+        font-size: 12px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-progress {
+        background: #cff4fc;
+        color: #055160;
+    }
+
+    .status-resolved {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-other {
+        background: #e2e3e5;
+        color: #41464b;
+    }
+
+    .feedback-description {
+        min-width: 180px;
+        max-width: 260px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .status-form {
+        min-width: 135px;
+    }
+
+    .status-form .form-select {
+        border-radius: 8px;
+        border-color: #d9e2ef;
+        font-size: 12px;
+    }
+
+    .status-form .btn {
+        border-radius: 8px;
+        font-weight: 650;
+    }
+
+    .report-btn {
+        border-radius: 9px;
+        padding: 11px 18px;
+        font-weight: 650;
+    }
+
+    .demo-note {
+        background: #edf5ff;
+        border-left: 4px solid #0d6efd;
+        padding: 15px 18px;
+        border-radius: 9px;
+        color: #315477;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .empty-state i {
+        font-size: 48px;
+        color: #93baf0;
+    }
+
+    .empty-state h5 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 576px) {
+        .feedback-header {
+            padding: 21px 18px;
+        }
+
+        .feedback-header h2 {
+            font-size: 22px;
+        }
+
+        .summary-card {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="container-fluid feedback-page">
+
+    <!-- Page Header -->
+    <div class="feedback-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h2>
+                <i class="bi bi-chat-square-text-fill me-2"></i>
+                Citizen Feedback Management
+            </h2>
+
+            <p>
+                Review citizen complaints, monitor their progress
+                and manage feedback status.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="btn btn-light">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Feedback Statistics -->
+    <h5 class="fw-bold mb-3" style="color:#073b8c;">
+        <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+        Feedback Overview
+    </h5>
+
+    <div class="row g-3 mb-4">
+
+        <!-- Total Feedback -->
+        <div class="col-md-4">
+            <div class="summary-card summary-total">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="summary-label">Total Feedback</span>
+
+                    <div class="summary-icon">
+                        <i class="bi bi-chat-left-text"></i>
+                    </div>
+                </div>
+
+                <h2 class="summary-number">
+                    {{ feedback_records|length }}
+                </h2>
+
+                <small class="text-muted">All submitted records</small>
+
+            </div>
+        </div>
+
+        <!-- Pending Feedback -->
+        <div class="col-md-4">
+            <div class="summary-card summary-pending">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="summary-label">Pending Feedback</span>
+
+                    <div class="summary-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+
+                <h2 class="summary-number">
+                    {{ feedback_records | selectattr('status', 'equalto', 'Pending') | list | length }}
+                </h2>
+
+                <small class="text-muted">Awaiting administrative action</small>
+
+            </div>
+        </div>
+
+        <!-- Resolved Feedback -->
+        <div class="col-md-4">
+            <div class="summary-card summary-resolved">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="summary-label">Resolved Feedback</span>
+
+                    <div class="summary-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                </div>
+
+                <h2 class="summary-number">
+                    {{ feedback_records | selectattr('status', 'equalto', 'Resolved') | list | length }}
+                </h2>
+
+                <small class="text-muted">Successfully completed records</small>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Feedback Records -->
+    <div class="feedback-card">
+
+        <div class="feedback-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div>
+                <h5>
+                    <i class="bi bi-clipboard-check-fill me-2"></i>
+                    All Feedback Records
+                </h5>
+
+                <small class="text-muted">
+                    Review complaints and update their status.
+                </small>
+            </div>
+
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                Total: {{ feedback_records|length }}
+            </span>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            {% if feedback_records %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover feedback-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Submitted By</th>
+                            <th>User Role</th>
+                            <th>Locality</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for feedback in feedback_records %}
+
+                        <tr>
+
+                            <td class="feedback-id">
+                                #{{ feedback.feedback_id }}
+                            </td>
+
+                            <td class="fw-semibold text-dark">
+                                {{ feedback.full_name }}
+                            </td>
+
+                            <td>
+                                <span class="role-badge">
+                                    {{ feedback.role|title }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <i class="bi bi-geo-alt text-primary me-1"></i>
+                                {{ feedback.locality_name }}
+                            </td>
+
+                            <td class="fw-semibold text-dark">
+                                {{ feedback.subject }}
+                            </td>
+
+                            <td>
+                                {{ feedback.category }}
+                            </td>
+
+                            <td class="feedback-description">
+                                {{ feedback.message }}
+                            </td>
+
+                            <!-- Current Status -->
+                            <td>
+
+                                {% if feedback.status == 'Pending' %}
+
+                                    <span class="status-badge status-pending">
+                                        <i class="bi bi-clock me-1"></i>
+                                        Pending
+                                    </span>
+
+                                {% elif feedback.status == 'In Progress' %}
+
+                                    <span class="status-badge status-progress">
+                                        <i class="bi bi-arrow-repeat me-1"></i>
+                                        In Progress
+                                    </span>
+
+                                {% elif feedback.status == 'Resolved' %}
+
+                                    <span class="status-badge status-resolved">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Resolved
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-other">
+                                        {{ feedback.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td style="white-space:nowrap;">
+                                {{ feedback.created_at }}
+                            </td>
+
+                            <!-- Update Status -->
+                            <td>
+                                <form method="POST"
+                                    action="{{ url_for('update_feedback_status', feedback_id=feedback.feedback_id) }}"
+                                    class="status-form">
+
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2"
+                                            required>
+
+                                        <option value="Pending"
+                                            {% if feedback.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if feedback.status == 'In Progress' %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if feedback.status == 'Resolved' %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-primary w-100">
+
+                                        <i class="bi bi-arrow-repeat me-1"></i>
+                                        Update Status
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <!-- Empty State -->
+            <div class="empty-state">
+
+                <i class="bi bi-chat-square-text"></i>
+
+                <h5>No Feedback Records Found</h5>
+
+                <p class="text-muted mb-0">
+                    Citizen feedback and complaints will appear here
+                    when users submit them.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- PDF Download -->
+    <div class="mb-4">
+
+        <a href="{{ url_for('download_feedback_pdf') }}"
+           class="btn btn-danger report-btn">
+
+            <i class="bi bi-file-earmark-pdf-fill me-2"></i>
+            Download Citizen Feedback PDF
+
+        </a>
+
+    </div>
+
+    <!-- Demonstration Notice -->
+    <div class="demo-note">
+
+        <i class="bi bi-info-circle-fill me-2"></i>
+
+        <strong>Demonstration Project:</strong>
+        This system uses fictional sample data representing Pune city.
+        It is not connected to official Pune Municipal Corporation (PMC) systems.
+
+    </div>
+
+</div>
+
+{% endblock %}

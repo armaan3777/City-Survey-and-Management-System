@@ -1,0 +1,261 @@
+
+<!-- Program Name: City Survey - Citizen Feedback Form -->
+
+{% extends "base.html" %}
+
+{% block title %}Citizen Feedback | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<style>
+    .feedback-header {
+        background: linear-gradient(135deg, #0d6efd, #073b8c);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .feedback-header p {
+        color: rgba(255,255,255,0.85);
+        margin-bottom: 0;
+    }
+
+    .feedback-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .feedback-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .feedback-card-header {
+        background: #f0f6ff;
+        padding: 22px 28px;
+        border-bottom: 1px solid #e2eaf5;
+    }
+
+    .feedback-card-header h4 {
+        color: #073b8c;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+    .feedback-card-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        color: #26364a;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #d9e2ef;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13,110,253,0.12);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 125px;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #0d6efd, #0755a6);
+        border: none;
+        border-radius: 9px;
+        padding: 12px 25px;
+        font-weight: 650;
+        color: white;
+        transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #073b8c;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .feedback-info {
+        background: #edf5ff;
+        border-left: 4px solid #0d6efd;
+        border-radius: 9px;
+        padding: 15px 18px;
+        color: #315477;
+        font-size: 14px;
+    }
+
+    .required-star {
+        color: #dc3545;
+    }
+
+    @media(max-width: 576px) {
+        .feedback-header {
+            padding: 22px 18px;
+        }
+
+        .feedback-card-body {
+            padding: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="feedback-container">
+
+    <!-- Page Header -->
+    <div class="feedback-header">
+        <h2 class="fw-bold mb-2">
+            <i class="bi bi-chat-square-text-fill me-2"></i>
+            Citizen Feedback & Complaints
+        </h2>
+
+        <p>
+            Your feedback helps us improve public services and
+            infrastructure across Pune city.
+        </p>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="feedback-card">
+
+        <div class="feedback-card-header">
+            <h4>
+                <i class="bi bi-pencil-square me-2"></i>
+                Submit New Feedback
+            </h4>
+
+            <small class="text-muted">
+                Please provide accurate details about your issue or suggestion.
+            </small>
+        </div>
+
+        <div class="feedback-card-body">
+
+            <form method="POST"
+                  action="{{ url_for('citizen_feedback') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <!-- Locality -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-geo-alt text-primary me-1"></i>
+                        Select Locality
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <select name="locality_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">Choose your locality</option>
+
+                        {% for locality in localities %}
+                        <option value="{{ locality.locality_id }}">
+                            {{ locality.locality_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="text-muted">
+                        Select the locality where the issue exists.
+                    </small>
+                </div>
+
+                <!-- Subject -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-card-heading text-primary me-1"></i>
+                        Subject
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="subject"
+                           class="form-control"
+                           placeholder="Example: Damaged road near main market"
+                           required>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-tags text-primary me-1"></i>
+                        Feedback Category
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <select name="category"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select a category</option>
+                        <option value="Roads">Roads</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Waste Management">Waste Management</option>
+                        <option value="Public Facilities">Public Facilities</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-chat-left-text text-primary me-1"></i>
+                        Description
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <textarea name="message"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Describe your complaint or suggestion in detail..."
+                              required></textarea>
+
+                    <small class="text-muted">
+                        Include relevant details to help the administration understand your concern.
+                    </small>
+                </div>
+
+                <!-- Information -->
+                <div class="feedback-info mb-4">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    After submitting, you can track the status of your
+                    complaint through the <strong>My Complaints</strong> section.
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn submit-btn">
+                        <i class="bi bi-send-fill me-2"></i>
+                        Submit Feedback
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

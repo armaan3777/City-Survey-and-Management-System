@@ -1,0 +1,158 @@
+
+<!-- Program Name: City Survey and Management System - Dashboard -->
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Heading -->
+<div class="mb-4">
+    <h2 class="fw-bold">
+        Welcome, {{ full_name }}!
+    </h2>
+    <p class="text-secondary">
+        Welcome to the City Survey and Management System.
+    </p>
+</div>
+
+<!-- Role Information -->
+<div class="alert alert-primary">
+    Account Role: <strong>{{ role|capitalize }}</strong>
+</div>
+
+{% if role == 'admin' %}
+
+    <!-- Admin Dashboard -->
+    <h4 class="mb-3">Admin Overview</h4>
+
+    <div class="row g-3">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Total Wards</h6>
+                    <h2 class="fw-bold text-primary">0</h2>
+                    <p class="mb-0 small text-secondary">
+                        Registered demo wards
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Total Localities</h6>
+                    <h2 class="fw-bold text-success">0</h2>
+                    <p class="mb-0 small text-secondary">
+                        Registered demo localities
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Population Surveys</h6>
+                    <h2 class="fw-bold text-warning">0</h2>
+                    <p class="mb-0 small text-secondary">
+                        Survey records
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Public Facilities</h6>
+                    <h2 class="fw-bold text-info">0</h2>
+                    <p class="mb-0 small text-secondary">
+                        Registered facilities
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+   <!-- Program Name: Admin Dashboard Quick Access Links -->
+
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-body">
+
+        <h5>System Information</h5>
+
+        <p class="text-secondary">
+            Use the following shortcuts to manage the city survey.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="/admin/wards" class="btn btn-primary">
+                Ward Management
+            </a>
+
+            <a href="/admin/population-surveys" class="btn btn-success">
+                Population Surveys
+            </a>
+
+            <a href="/admin/localities" class="btn btn-outline-primary">
+                Locality Management
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% else %}
+
+    <!-- Citizen Dashboard -->
+    <h4 class="mb-3">Citizen Overview</h4>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Submit Feedback</h5>
+                    <p class="text-secondary">
+                        Share suggestions and report local issues
+                        in your area.
+                    </p>
+                    <span class="badge text-bg-primary">
+                        Coming Soon
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Public Facilities</h5>
+                    <p class="text-secondary">
+                        Explore information about public facilities
+                        in different localities.
+                    </p>
+                    <span class="badge text-bg-primary">
+                        Coming Soon
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+{% endif %}
+
+<p class="text-secondary small mt-4">
+    Note: This project uses fictional demonstration data
+    for Pune and is not connected to official PMC systems.
+</p>
+
+{% endblock %}

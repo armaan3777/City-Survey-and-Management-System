@@ -1,0 +1,34 @@
+# Program Name: City Survey Project - Git Ignore
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Backup files
+*backup*/
+*.zip
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

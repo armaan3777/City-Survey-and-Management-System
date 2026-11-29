@@ -1,0 +1,195 @@
+
+<!-- Program Name: Admin Manage Users Page -->
+
+{% extends "base.html" %}
+
+{% block title %}Manage Users | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-people-fill me-2"></i>
+                Manage Users
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and search registered citizen accounts.
+            </p>
+        </div>
+
+        <div class="badge bg-primary fs-6 p-3">
+            Total Citizens: {{ users|length }}
+        </div>
+
+    </div>
+
+    <!-- Search Section -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET"
+                  action="{{ url_for('manage_users') }}">
+
+                <div class="row g-2">
+
+                    <div class="col-md-9">
+
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               placeholder="Search by name or email..."
+                               value="{{ search_query }}">
+
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary flex-fill">
+
+                            <i class="bi bi-search me-1"></i>
+                            Search
+
+                        </button>
+
+                        <a href="{{ url_for('manage_users') }}"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Registered Users Table -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white py-3">
+
+            <h5 class="mb-0">
+                <i class="bi bi-table me-2"></i>
+                Registered Citizen Accounts
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if users %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Registration Date</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <td>
+                                {{ user.user_id }}
+                            </td>
+
+                            <td class="fw-semibold">
+                                {{ user.full_name }}
+                            </td>
+
+                            <td>
+                                {{ user.email }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ user.role|capitalize }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if user.created_at %}
+                                    {{ user.created_at.strftime('%d-%m-%Y') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                            <td class="text-center">
+
+                                <a href="{{ url_for('view_user_details', user_id=user.user_id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-eye-fill me-1"></i>
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-person-x display-4 text-muted"></i>
+
+                <h5 class="mt-3">No Users Found</h5>
+
+                <p class="text-muted mb-0">
+                    {% if search_query %}
+                        No citizen accounts match your search.
+                    {% else %}
+                        No citizen accounts have been registered yet.
+                    {% endif %}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

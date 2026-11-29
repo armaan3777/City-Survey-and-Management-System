@@ -1,0 +1,273 @@
+
+<!-- Program Name: City Survey - Modern Citizen Dashboard -->
+
+{% extends "base.html" %}
+
+{% block title %}Citizen Dashboard | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<!-- Program Name: Citizen Dashboard - Pune Theme Styling -->
+
+<style>
+    .citizen-heading {
+        color: #062653;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .citizen-subtitle {
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .citizen-role-card {
+        background: linear-gradient(120deg, #0755a6, #1688df);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(4, 29, 66, 0.12);
+    }
+
+    .citizen-role-card h5 {
+        font-weight: 700;
+    }
+
+    .citizen-section-title {
+        color: #062653;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .citizen-service-card {
+        border: 1px solid #e2eaf5;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(4, 29, 66, 0.07);
+        transition: all 0.25s ease;
+        overflow: hidden;
+    }
+
+    .citizen-service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(4, 29, 66, 0.13);
+    }
+
+    .citizen-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e5f1ff;
+        color: #0755a6;
+        font-size: 26px;
+        margin-bottom: 18px;
+    }
+
+    .citizen-service-card h5 {
+        color: #062653;
+        font-weight: 700;
+    }
+
+    .citizen-service-card p {
+        color: #718096;
+        line-height: 1.7;
+        min-height: 75px;
+    }
+
+    .citizen-info-card {
+        border: 1px solid #e2eaf5;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(4, 29, 66, 0.06);
+    }
+
+    .citizen-info-card h5 {
+        color: #062653;
+        font-weight: 700;
+    }
+
+    .citizen-note {
+        background: #e4f1ff;
+        border: 1px solid #b8d8ff;
+        color: #124579;
+        border-radius: 12px;
+    }
+
+    .citizen-btn {
+        background: #0755a6;
+        border-color: #0755a6;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 18px;
+    }
+
+    .citizen-btn:hover {
+        background: #041d42;
+        border-color: #041d42;
+    }
+
+    @media(max-width: 768px) {
+        .citizen-heading {
+            font-size: 25px;
+        }
+
+        .citizen-service-card p {
+            min-height: auto;
+        }
+    }
+</style>
+
+<!-- Dashboard Header -->
+
+<div class="mb-4">
+
+    <h2 class="citizen-heading">
+        <i class="bi bi-speedometer2 me-2"></i>
+        Citizen Dashboard
+    </h2>
+
+    <p class="citizen-subtitle">
+        Welcome, {{ full_name }}! Explore city information and services.
+    </p>
+
+</div>
+
+<!-- Role Information -->
+
+<div class="citizen-role-card mb-4">
+
+    <div class="d-flex align-items-center gap-3">
+
+        <i class="bi bi-person-circle"
+           style="font-size: 42px;"></i>
+
+        <div>
+            <h5 class="mb-1">Citizen Account</h5>
+
+            <p class="mb-0">
+                Account Role:
+                <strong>{{ role|capitalize }}</strong>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Citizen Service Cards -->
+
+<h4 class="citizen-section-title">
+    <i class="bi bi-grid-fill me-2"></i>
+    Available Citizen Services
+</h4>
+
+<div class="row g-4">
+
+    <!-- Submit Feedback Card -->
+
+    <div class="col-md-6">
+
+        <div class="card citizen-service-card h-100">
+
+            <div class="card-body p-4">
+
+                <div class="citizen-icon">
+                    <i class="bi bi-chat-left-text"></i>
+                </div>
+
+                <h5>Submit Feedback</h5>
+
+                <p>
+                    Share suggestions, report civic issues and
+                    provide feedback about your locality.
+                </p>
+
+                <a href="{{ url_for('citizen_feedback') }}"
+                   class="btn btn-primary citizen-btn">
+
+                    <i class="bi bi-send me-2"></i>
+                    Submit Feedback
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Public Facilities Card -->
+
+    <div class="col-md-6">
+
+        <div class="card citizen-service-card h-100">
+
+            <div class="card-body p-4">
+
+                <div class="citizen-icon">
+                    <i class="bi bi-hospital"></i>
+                </div>
+
+                <h5>View Public Facilities</h5>
+
+                <p>
+                    Explore available hospitals, schools, parks,
+                    water facilities and other public services.
+                </p>
+
+                <a href="{{ url_for('citizen_public_facilities') }}"
+                   class="btn btn-primary citizen-btn">
+
+                    <i class="bi bi-arrow-right-circle me-2"></i>
+                    View Facilities
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- About City Survey -->
+
+<div class="card citizen-info-card mt-4">
+
+    <div class="card-body p-4">
+
+        <h5>
+            <i class="bi bi-buildings me-2"></i>
+            About City Survey
+        </h5>
+
+        <p class="text-secondary mb-0">
+            The City Survey and Management System aims to
+            organize information about population, infrastructure
+            and public facilities across different localities.
+            It helps citizens explore available services and
+            communicate civic issues through a centralized portal.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Demo Data Notice -->
+
+<div class="alert citizen-note mt-4">
+
+    <i class="bi bi-info-circle-fill me-2"></i>
+
+    <strong>Demo Project Notice:</strong>
+
+    This project uses fictional demonstration data for Pune
+    and is not connected to official PMC systems.
+
+</div>
+
+{% endblock %}

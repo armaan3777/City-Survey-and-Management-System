@@ -1,0 +1,241 @@
+
+<!-- Program Name: Admin Profile Management Page -->
+
+{% extends "base.html" %}
+
+{% block title %}My Admin Profile | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="bi bi-person-circle me-2"></i>
+            My Admin Profile
+        </h2>
+
+        <p class="text-muted">
+            View and update your administrator account details.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Profile Information -->
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-person-lines-fill me-2"></i>
+                        Profile Information
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST"
+                          action="{{ url_for('admin_profile') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   name="full_name"
+                                   class="form-control"
+                                   value="{{ admin.full_name }}"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   value="{{ admin.email }}"
+                                   maxlength="255"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Current Password
+                            </label>
+
+                            <input type="password"
+                                   name="current_password"
+                                   class="form-control"
+                                   placeholder="Enter current password"
+                                   required>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Account Information -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Account Information
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="mb-3">
+                        <small class="text-muted">User ID</small>
+                        <h6>{{ admin.user_id }}</h6>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Account Name</small>
+                        <h6>{{ admin.full_name }}</h6>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Email Address</small>
+                        <h6 class="text-break">{{ admin.email }}</h6>
+                    </div>
+
+                    <hr>
+
+                    <div>
+                        <small class="text-muted">Account Role</small>
+
+                        <div>
+                            <span class="badge bg-success">
+                                <i class="bi bi-person-check me-1"></i>
+                                Administrator
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Change Admin Password -->
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-warning py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-shield-lock me-2"></i>
+                        Change Password
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted small">
+                        For security, enter your current password
+                        before setting a new password.
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('admin_change_password') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Current Password
+                            </label>
+
+                            <input type="password"
+                                   name="current_password"
+                                   class="form-control"
+                                   placeholder="Enter current password"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                New Password
+                            </label>
+
+                            <input type="password"
+                                   name="new_password"
+                                   class="form-control"
+                                   placeholder="Enter new password"
+                                   minlength="8"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Confirm New Password
+                            </label>
+
+                            <input type="password"
+                                   name="confirm_password"
+                                   class="form-control"
+                                   placeholder="Confirm new password"
+                                   minlength="8"
+                                   required>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-warning">
+                                <i class="bi bi-key me-1"></i>
+                                Update Password
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
