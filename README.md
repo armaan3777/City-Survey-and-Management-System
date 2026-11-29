@@ -54,7 +54,7 @@ The system helps administrators manage city survey information and allows citize
 
 ## Project Purpose
 
-Developed as a Bachelor of Computer Applications (BCA) academic project.
+Developed as a Master of Computer Applications (MCA) academic mini project.
 
 ## Author
 
