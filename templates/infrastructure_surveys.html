@@ -429,13 +429,27 @@
         </div>
     </div>
 
-    <!-- Infrastructure Survey PDF Download -->
-    <div class="mb-4">
+    <!-- Program Name: Infrastructure Survey PDF and CSV Report Downloads -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+
+        <!-- Download PDF Report -->
         <a href="{{ url_for('download_infrastructure_pdf') }}"
            class="btn btn-danger report-btn">
+
             <i class="bi bi-file-earmark-pdf-fill me-2"></i>
             Download Infrastructure Survey PDF
+
         </a>
+
+        <!-- Export CSV Report -->
+        <a href="{{ url_for('export_infrastructure_surveys') }}"
+           class="btn btn-success report-btn">
+
+            <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>
+            Export Infrastructure Survey CSV
+
+        </a>
+
     </div>
 
     <!-- Demo Data Note -->

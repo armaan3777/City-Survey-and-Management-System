@@ -1,0 +1,12 @@
+PS C:\Users\Armaan> Get-Service MySQL2610
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  MySQL2610          MySQL2610
+
+
+cd "$HOME\Documents\City_Survey"
+.\.venv\Scripts\Activate.ps1
+python app.py
+
+ngrok http 5000

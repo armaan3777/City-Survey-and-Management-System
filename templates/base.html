@@ -125,6 +125,13 @@
                             <span>Citizen Feedback</span>
                         </a>
 
+                        <!-- Admin Civic Issue Management -->
+                        <a href="{{ url_for('manage_civic_issues') }}"
+                           class="nav-link admin-menu-link {% if request.endpoint == 'manage_civic_issues' %}active{% endif %}">
+                            <i class="bi bi-clipboard-data"></i>
+                            <span>Manage Civic Issues</span>
+                        </a>
+
                         <div class="sidebar-label">ANALYTICS</div>
 
                         <a href="{{ url_for('admin_analytics') }}"
@@ -135,13 +142,14 @@
 
                         <!-- Admin Profile -->
                         <a href="{{ url_for('admin_profile') }}"
-                        class="nav-link {% if request.endpoint == 'admin_profile' %}active{% endif %}">
+                           class="nav-link {% if request.endpoint == 'admin_profile' %}active{% endif %}">
                             <i class="bi bi-person-circle me-2"></i>
                             My Admin Profile
                         </a>
+
                         <!-- Manage Users -->
                         <a href="{{ url_for('manage_users') }}"
-                        class="nav-link {% if request.endpoint == 'manage_users' %}active{% endif %}">
+                           class="nav-link {% if request.endpoint == 'manage_users' %}active{% endif %}">
                             <i class="bi bi-people-fill me-2"></i>
                             Manage Users
                         </a>
@@ -173,6 +181,21 @@
                            class="nav-link admin-menu-link {% if request.endpoint == 'my_complaints' %}active{% endif %}">
                             <i class="bi bi-clipboard-check"></i>
                             <span>My Complaints</span>
+                        </a>
+
+                        <!-- Civic Issue Reporting -->
+                        <div class="sidebar-label">CIVIC SERVICES</div>
+
+                        <a href="{{ url_for('submit_civic_issue') }}"
+                           class="nav-link admin-menu-link {% if request.endpoint == 'submit_civic_issue' %}active{% endif %}">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <span>Report Civic Issue</span>
+                        </a>
+
+                        <a href="{{ url_for('my_civic_issues') }}"
+                           class="nav-link admin-menu-link {% if request.endpoint == 'my_civic_issues' %}active{% endif %}">
+                            <i class="bi bi-clipboard2-check"></i>
+                            <span>My Civic Issues</span>
                         </a>
 
                     {% endif %}

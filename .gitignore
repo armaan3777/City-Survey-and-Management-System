@@ -32,3 +32,11 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Program Name: Ignore Temporary and Backup Files
+
+*.bak
+*.tmp
+__pycache__/
+instance/
+uploads/

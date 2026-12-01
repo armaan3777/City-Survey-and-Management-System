@@ -1,0 +1,283 @@
+
+<!-- Program Name: Citizen Civic Issue Tracking Page -->
+
+{% extends "base.html" %}
+
+{% block title %}My Civic Issues | City Survey Portal{% endblock %}
+
+{% block content %}
+
+<style>
+    .issues-page {
+        padding: 15px 5px 30px;
+    }
+
+    .issues-header {
+        background: linear-gradient(135deg, #0d6efd, #073b8c);
+        color: white;
+        padding: 25px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+    .issue-card {
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .issue-card .card-body {
+        padding: 22px;
+    }
+
+    .complaint-number {
+        color: #0d6efd;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-progress {
+        background: #cfe2ff;
+        color: #084298;
+    }
+
+    .status-resolved {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-rejected {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .issue-photo {
+        width: 100%;
+        max-width: 220px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+    .remarks-box {
+        background: #f8f9fa;
+        border-left: 4px solid #0d6efd;
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (max-width: 576px) {
+        .issues-header {
+            padding: 20px;
+        }
+
+        .issue-card .card-body {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="container issues-page">
+
+    <!-- Page Header -->
+    <div class="issues-header">
+        <h2 class="fw-bold mb-2">
+            <i class="bi bi-clipboard-check me-2"></i>
+            My Civic Issues
+        </h2>
+
+        <p class="mb-3">
+            View your submitted complaints and track their progress.
+        </p>
+
+        <a href="{{ url_for('submit_civic_issue') }}"
+           class="btn btn-light fw-semibold">
+            <i class="bi bi-plus-circle me-1"></i>
+            Report New Issue
+        </a>
+    </div>
+
+    <!-- Issue List -->
+    {% if issues %}
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Submitted Complaints</h5>
+
+            <span class="badge bg-primary">
+                {{ issues|length }} Complaint(s)
+            </span>
+        </div>
+
+        {% for issue in issues %}
+
+            {% set status_class = {
+                'Pending': 'status-pending',
+                'In Progress': 'status-progress',
+                'Resolved': 'status-resolved',
+                'Rejected': 'status-rejected'
+            }.get(issue.status, 'status-pending') %}
+
+            <div class="card issue-card">
+
+                <div class="card-body">
+
+                    <!-- Complaint Header -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+
+                        <div>
+                            <div class="complaint-number">
+                                {{ issue.complaint_number }}
+                            </div>
+
+                            <h5 class="fw-bold mt-2 mb-1">
+                                {{ issue.title }}
+                            </h5>
+
+                            <small class="text-muted">
+                                {{ issue.category }}
+                            </small>
+                        </div>
+
+                        <span class="status-badge {{ status_class }}">
+                            {{ issue.status }}
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Complaint Details -->
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Ward</small>
+                            <div class="fw-semibold">
+                                Ward {{ issue.ward_number }} -
+                                {{ issue.ward_name }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Locality</small>
+                            <div class="fw-semibold">
+                                {{ issue.locality_name }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Submitted On</small>
+                            <div class="fw-semibold">
+                                {{ issue.created_at.strftime('%d-%m-%Y %I:%M %p') }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">Last Updated</small>
+                            <div class="fw-semibold">
+                                {{ issue.updated_at.strftime('%d-%m-%Y %I:%M %p') }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mt-3">
+                        <small class="text-muted">Description</small>
+                        <p class="mb-0">
+                            {{ issue.description }}
+                        </p>
+                    </div>
+
+                    <!-- Uploaded Photo -->
+                    {% if issue.photo %}
+                        <div class="mt-3">
+                            <small class="text-muted">Uploaded Photo</small>
+                            <br>
+
+                            <a href="{{ url_for('static', filename='uploads/civic_issues/' + issue.photo) }}"
+                               target="_blank">
+                                <img
+                                    src="{{ url_for('static', filename='uploads/civic_issues/' + issue.photo) }}"
+                                    class="issue-photo"
+                                    alt="Civic issue photo">
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <!-- Admin Remarks -->
+                    <div class="remarks-box">
+
+                        <strong>
+                            <i class="bi bi-chat-left-text me-1"></i>
+                            Admin Remarks
+                        </strong>
+
+                        <p class="mb-0 mt-1">
+                            {% if issue.admin_remarks %}
+                                {{ issue.admin_remarks }}
+                            {% else %}
+                                <span class="text-muted">
+                                    No remarks added yet.
+                                </span>
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <i class="bi bi-clipboard-x display-3 text-muted"></i>
+
+            <h4 class="fw-bold mt-3">
+                No Civic Issues Found
+            </h4>
+
+            <p class="text-muted">
+                You have not submitted any civic complaints yet.
+            </p>
+
+            <a href="{{ url_for('submit_civic_issue') }}"
+               class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle me-1"></i>
+                Report Your First Issue
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

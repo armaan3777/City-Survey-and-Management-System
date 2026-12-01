@@ -411,21 +411,23 @@
         </div>
     </div>
 
-    <!-- Public Facilities PDF Download -->
-    <div class="mb-4">
-        <a href="{{ url_for('download_facilities_pdf') }}"
-           class="btn btn-danger report-btn">
-            <i class="bi bi-file-earmark-pdf-fill me-2"></i>
-            Download Public Facilities PDF
-        </a>
-    </div>
+<!-- Program Name: Public Facilities PDF and CSV Report Downloads -->
 
-    <!-- Demo Data Note -->
-    <div class="demo-note">
-        <i class="bi bi-info-circle-fill me-2"></i>
-        <strong>Note:</strong> This module uses fictional demonstration data for Pune
-        and is not connected to official PMC systems.
-    </div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+
+    <!-- PDF Download -->
+    <a href="{{ url_for('download_facilities_pdf') }}"
+       class="btn btn-danger report-btn">
+        <i class="bi bi-file-earmark-pdf-fill me-2"></i>
+        Download Public Facilities PDF
+    </a>
+
+    <!-- CSV Download -->
+    <a href="{{ url_for('export_public_facilities') }}"
+       class="btn btn-success report-btn">
+        <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>
+        Export Public Facilities CSV
+    </a>
 
 </div>
 

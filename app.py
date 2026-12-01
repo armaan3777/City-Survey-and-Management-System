@@ -7,6 +7,12 @@ import ssl
 import secrets
 import hashlib
 
+# Program Name: Civic Issue Photo Upload Imports
+
+import os
+import uuid
+from werkzeug.utils import secure_filename
+
 from email.message import EmailMessage
 from datetime import timedelta
 import os
@@ -64,6 +70,127 @@ from werkzeug.security import generate_password_hash, check_password_hash
 load_dotenv()
 
 app = Flask(__name__)
+# Program Name: City Survey and Management System - Flask Application
+# Program Name: City Survey PDF and CSV Report Generation
+# Program Name: City Survey - Password Reset Email
+# Program Name: Civic Issue Photo Upload Configuration
+
+CIVIC_UPLOAD_FOLDER = os.path.join(
+    app.root_path,
+    "static",
+    "uploads",
+    "civic_issues"
+)
+
+ALLOWED_CIVIC_EXTENSIONS = {
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+}
+
+app.config["CIVIC_UPLOAD_FOLDER"] = CIVIC_UPLOAD_FOLDER
+
+# Maximum uploaded file size: 5 MB
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+
+# Program Name: Civic Issue Photo Validation
+
+def allowed_civic_file(filename):
+    return (
+        "." in filename
+        and filename.rsplit(".", 1)[1].lower()
+        in ALLOWED_CIVIC_EXTENSIONS
+    )
+
+import smtplib
+import ssl
+import secrets
+import hashlib
+
+# Program Name: Civic Issue Photo Upload Imports
+
+import os
+import uuid
+from werkzeug.utils import secure_filename
+
+from email.message import EmailMessage
+from datetime import timedelta
+import os
+import csv
+import mysql.connector
+
+from io import BytesIO, StringIO
+from datetime import datetime
+
+from flask import send_file
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle
+)
+
+import os
+import csv
+from io import StringIO
+import mysql.connector
+
+from flask import (
+    Flask, render_template, request,
+    redirect, url_for, flash, session, Response
+)
+
+from dotenv import load_dotenv
+from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
+
+import os
+import mysql.connector
+
+# Program Name: Flask Application Imports
+
+from flask import (
+    Flask, render_template, request,
+    redirect, url_for, flash, session, send_file
+)
+from flask_wtf.csrf import CSRFProtect
+
+import csv
+import io
+
+from dotenv import load_dotenv
+from werkzeug.security import generate_password_hash, check_password_hash
+
+# Load environment variables
+load_dotenv()
+
+app = Flask(__name__)
+# Program Name: Civic Issue Photo Upload Configuration
+
+CIVIC_UPLOAD_FOLDER = os.path.join(
+    app.root_path,
+    "static",
+    "uploads",
+    "civic_issues"
+)
+
+ALLOWED_CIVIC_EXTENSIONS = {
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+}
+
+app.config["CIVIC_UPLOAD_FOLDER"] = CIVIC_UPLOAD_FOLDER
+
+# Maximum uploaded file size: 5 MB
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 # Program Name: Prevent Browser Cache After Logout
 
@@ -240,7 +367,7 @@ def home():
     return render_template("index.html")
 
 
-# Program Name: User Registration Module
+# Program Name: User Registration with Welcome Email Notification
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -280,17 +407,60 @@ def register():
 
             connection.commit()
 
-            flash("Registration successful! Please log in.", "success")
+            # Send welcome email
+            try:
+
+                welcome_body = f"""
+Hello {full_name},
+
+Welcome to the City Survey and Management System!
+
+Your citizen account has been registered successfully.
+
+You can now log in to the portal and use its services,
+including submitting civic issues and tracking complaints.
+
+Thank you for joining us.
+
+Regards,
+City Survey and Management System
+"""
+
+                send_email(
+                    email,
+                    "Welcome to City Survey Portal",
+                    welcome_body
+                )
+
+                print("Welcome email sent successfully to:", email)
+
+                flash(
+                    "Registration successful! A welcome email has been sent.",
+                    "success"
+                )
+
+            except Exception as email_error:
+
+                print("Welcome Email Error:", email_error)
+
+                flash(
+                    "Registration successful, but the welcome email could not be sent.",
+                    "warning"
+                )
+
             return redirect(url_for("login"))
 
         except mysql.connector.IntegrityError:
+
             flash("This email is already registered.", "danger")
 
         except mysql.connector.Error as error:
+
             print("Registration error:", error)
             flash("Database error. Please try again.", "danger")
 
         finally:
+
             if cursor:
                 cursor.close()
 
@@ -298,6 +468,7 @@ def register():
                 connection.close()
 
     return render_template("register.html")
+
 
 
 # Login route
@@ -1689,17 +1860,46 @@ def download_localities_csv():
         "Locality_Management_Report.csv"
     )
 
+
+# Program Name: City Survey Reusable Email Notification System
+
+def send_email(recipient, subject, body):
+
+    message = EmailMessage()
+
+    message["Subject"] = subject
+    message["From"] = (
+        os.getenv("MAIL_DEFAULT_SENDER")
+        or os.getenv("MAIL_USERNAME")
+    )
+    message["To"] = recipient
+
+    message.set_content(body)
+
+    smtp_server = os.getenv("MAIL_SERVER")
+    smtp_port = int(os.getenv("MAIL_PORT", 587))
+    email_user = os.getenv("MAIL_USERNAME")
+    email_password = os.getenv("MAIL_PASSWORD")
+
+    if not all([smtp_server, email_user, email_password]):
+        raise ValueError("SMTP configuration is incomplete.")
+
+    with smtplib.SMTP(smtp_server, smtp_port) as server:
+
+        server.starttls(
+            context=ssl.create_default_context()
+        )
+
+        server.login(email_user, email_password)
+
+        server.send_message(message)
+
+
 # Program Name: Send Password Reset Email
 
 def send_password_reset_email(recipient, reset_url):
 
-    message = EmailMessage()
-
-    message["Subject"] = "City Survey - Password Reset"
-    message["From"] = os.getenv("MAIL_DEFAULT_SENDER")
-    message["To"] = recipient
-
-    message.set_content(f"""
+    body = f"""
 Hello,
 
 We received a request to reset your City Survey account password.
@@ -1714,20 +1914,14 @@ If you did not request this password reset, please ignore this email.
 
 Regards,
 City Survey and Management System
-""")
+"""
 
-    smtp_server = os.getenv("MAIL_SERVER")
-    smtp_port = int(os.getenv("MAIL_PORT", 587))
-    email_user = os.getenv("MAIL_USERNAME")
-    email_password = os.getenv("MAIL_PASSWORD")
+    send_email(
+        recipient,
+        "City Survey - Password Reset",
+        body
+    )
 
-    with smtplib.SMTP(smtp_server, smtp_port) as server:
-
-        server.starttls(context=ssl.create_default_context())
-
-        server.login(email_user, email_password)
-
-        server.send_message(message)
 
 # Program Name: Download Locality Management PDF Report
 
@@ -3288,7 +3482,681 @@ def export_citizen_feedback():
         download_name="citizen_feedback.csv"
     )
 
+# Program Name: Civic Issue Photo Validation
+
+def allowed_civic_file(filename):
+    return (
+        "." in filename
+        and filename.rsplit(".", 1)[1].lower()
+        in ALLOWED_CIVIC_EXTENSIONS
+    )
+
+
+
+# Program Name: Citizen Civic Issue Submission with Citizen and Admin Email Notifications
+
+@app.route("/citizen/submit-civic-issue", methods=["GET", "POST"])
+def submit_civic_issue():
+
+    # Check citizen login
+    if "user_id" not in session:
+        flash("Please log in first.", "warning")
+        return redirect(url_for("login"))
+
+    connection = None
+    cursor = None
+    saved_photo_path = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        if request.method == "POST":
+
+            category = request.form.get("category", "").strip()
+            title = request.form.get("title", "").strip()
+            description = request.form.get("description", "").strip()
+            ward_id = request.form.get("ward_id", "").strip()
+            locality_id = request.form.get("locality_id", "").strip()
+
+            photo = request.files.get("photo")
+
+            allowed_categories = [
+                "Road / Pothole",
+                "Garbage",
+                "Water Leakage",
+                "Drainage",
+                "Streetlight",
+                "Public Sanitation",
+                "Other"
+            ]
+
+            # Validate required fields
+            if not all([
+                category, title, description,
+                ward_id, locality_id
+            ]):
+                flash("Please fill in all required fields.", "danger")
+                return redirect(url_for("submit_civic_issue"))
+
+            if category not in allowed_categories:
+                flash("Invalid issue category.", "danger")
+                return redirect(url_for("submit_civic_issue"))
+
+            if not ward_id.isdigit() or not locality_id.isdigit():
+                flash("Invalid ward or locality selection.", "danger")
+                return redirect(url_for("submit_civic_issue"))
+
+            if len(title) > 200:
+                flash("Complaint title is too long.", "danger")
+                return redirect(url_for("submit_civic_issue"))
+
+            # Verify locality and retrieve location details
+            cursor.execute("""
+                SELECT
+                    l.locality_id,
+                    l.locality_name,
+                    w.ward_number,
+                    w.ward_name
+                FROM localities l
+                INNER JOIN wards w
+                    ON l.ward_id = w.ward_id
+                WHERE l.locality_id = %s
+                  AND l.ward_id = %s
+            """, (int(locality_id), int(ward_id)))
+
+            locality_details = cursor.fetchone()
+
+            if not locality_details:
+                flash(
+                    "Selected locality does not belong to this ward.",
+                    "danger"
+                )
+                return redirect(url_for("submit_civic_issue"))
+
+            # Retrieve citizen email details
+            cursor.execute("""
+                SELECT full_name, email
+                FROM users
+                WHERE user_id = %s
+            """, (session["user_id"],))
+
+            citizen = cursor.fetchone()
+
+            if not citizen:
+                flash("Citizen account not found.", "danger")
+                return redirect(url_for("login"))
+
+            photo_filename = None
+
+            # Validate and save uploaded photo
+            if photo and photo.filename:
+
+                if not allowed_civic_file(photo.filename):
+                    flash("Invalid photo format.", "danger")
+                    return redirect(url_for("submit_civic_issue"))
+
+                safe_filename = secure_filename(photo.filename)
+
+                if not safe_filename:
+                    flash("Invalid photo filename.", "danger")
+                    return redirect(url_for("submit_civic_issue"))
+
+                extension = safe_filename.rsplit(".", 1)[1].lower()
+
+                photo_filename = (
+                    uuid.uuid4().hex + "." + extension
+                )
+
+                os.makedirs(
+                    app.config["CIVIC_UPLOAD_FOLDER"],
+                    exist_ok=True
+                )
+
+                saved_photo_path = os.path.join(
+                    app.config["CIVIC_UPLOAD_FOLDER"],
+                    photo_filename
+                )
+
+                photo.save(saved_photo_path)
+
+            # Generate unique complaint number
+            complaint_number = (
+                "CIV-" +
+                datetime.now().strftime("%Y%m%d") +
+                "-" +
+                secrets.token_hex(3).upper()
+            )
+
+            submission_date = datetime.now().strftime(
+                "%d-%m-%Y %I:%M %p"
+            )
+
+            # Insert complaint into MySQL
+            cursor.execute("""
+                INSERT INTO civic_issues (
+                    complaint_number,
+                    user_id,
+                    ward_id,
+                    locality_id,
+                    category,
+                    title,
+                    description,
+                    photo
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """, (
+                complaint_number,
+                session["user_id"],
+                int(ward_id),
+                int(locality_id),
+                category,
+                title,
+                description,
+                photo_filename
+            ))
+
+            connection.commit()
+
+            # Send complaint confirmation email to citizen
+            citizen_email_sent = False
+
+            try:
+
+                complaint_body = f"""
+Hello {citizen["full_name"]},
+
+Your civic issue has been submitted successfully.
+
+COMPLAINT DETAILS
+------------------------------
+
+Complaint ID: {complaint_number}
+
+Category: {category}
+
+Title: {title}
+
+Ward: {locality_details["ward_number"]} - {locality_details["ward_name"]}
+
+Locality: {locality_details["locality_name"]}
+
+Submission Date: {submission_date}
+
+Current Status: Pending
+
+------------------------------
+
+Our administration team will review your complaint.
+
+You can log in to the City Survey Portal to track
+your complaint status.
+
+Thank you for helping improve our city.
+
+Regards,
+City Survey and Management System
+"""
+
+                send_email(
+                    citizen["email"],
+                    "City Survey - Complaint Submission Confirmation",
+                    complaint_body
+                )
+
+                citizen_email_sent = True
+
+                print(
+                    "Complaint confirmation email sent to:",
+                    citizen["email"]
+                )
+
+            except Exception as email_error:
+
+                print(
+                    "Complaint Confirmation Email Error:",
+                    email_error
+                )
+
+            # Send new complaint notification to administrators
+            try:
+
+                cursor.execute("""
+                    SELECT email
+                    FROM users
+                    WHERE role = 'admin'
+                      AND email IS NOT NULL
+                      AND email != ''
+                """)
+
+                admin_accounts = cursor.fetchall()
+
+                admin_body = f"""
+Hello Administrator,
+
+A new civic issue has been submitted through
+the City Survey and Management System.
+
+NEW COMPLAINT DETAILS
+------------------------------
+
+Complaint ID: {complaint_number}
+
+Citizen Name: {citizen["full_name"]}
+
+Citizen Email: {citizen["email"]}
+
+Category: {category}
+
+Title: {title}
+
+Description:
+{description}
+
+Ward: {locality_details["ward_number"]} - {locality_details["ward_name"]}
+
+Locality: {locality_details["locality_name"]}
+
+Submission Date: {submission_date}
+
+Current Status: Pending
+
+------------------------------
+
+Please log in to the Admin Portal to review
+and manage this complaint.
+
+Regards,
+City Survey and Management System
+"""
+
+                if not admin_accounts:
+                    print("No administrator email addresses found.")
+
+                for admin in admin_accounts:
+
+                    try:
+
+                        send_email(
+                            admin["email"],
+                            "City Survey - New Civic Complaint Received",
+                            admin_body
+                        )
+
+                        print(
+                            "New complaint notification sent to admin:",
+                            admin["email"]
+                        )
+
+                    except Exception as admin_email_error:
+
+                        print(
+                            "Admin Notification Email Error:",
+                            admin_email_error
+                        )
+
+            except Exception as admin_error:
+
+                print(
+                    "Admin Email Retrieval Error:",
+                    admin_error
+                )
+
+            # Show submission result to citizen
+            if citizen_email_sent:
+
+                flash(
+                    "Civic issue submitted successfully! "
+                    "Your Complaint ID is " + complaint_number +
+                    ". Confirmation email sent.",
+                    "success"
+                )
+
+            else:
+
+                flash(
+                    "Civic issue submitted successfully! "
+                    "Your Complaint ID is " + complaint_number +
+                    ". However, confirmation email could not be sent.",
+                    "warning"
+                )
+
+            return redirect(url_for("my_civic_issues"))
+
+        # Load wards for the form
+        cursor.execute("""
+            SELECT ward_id, ward_number, ward_name
+            FROM wards
+            ORDER BY ward_number
+        """)
+
+        wards = cursor.fetchall()
+
+        # Load localities with their ward IDs
+        cursor.execute("""
+            SELECT locality_id, locality_name, ward_id
+            FROM localities
+            ORDER BY locality_name
+        """)
+
+        localities = cursor.fetchall()
+
+        return render_template(
+            "submit_civic_issue.html",
+            wards=wards,
+            localities=localities
+        )
+
+    except mysql.connector.Error as error:
+
+        if connection and connection.is_connected():
+            connection.rollback()
+
+        # Remove uploaded photo if database insertion fails
+        if saved_photo_path and os.path.exists(saved_photo_path):
+            os.remove(saved_photo_path)
+
+        print("Civic Issue Submission Error:", error)
+
+        flash(
+            "Unable to submit your civic issue. Please try again.",
+            "danger"
+        )
+
+        return redirect(url_for("submit_civic_issue"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# Program Name: Citizen Civic Issue Tracking Route
+
+
+# Program Name: Citizen Civic Issue Tracking Route
+
+@app.route("/citizen/my-civic-issues")
+def my_civic_issues():
+
+    if "user_id" not in session:
+        flash("Please log in first.", "warning")
+        return redirect(url_for("login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                ci.issue_id,
+                ci.complaint_number,
+                ci.category,
+                ci.title,
+                ci.description,
+                ci.photo,
+                ci.status,
+                ci.admin_remarks,
+                ci.created_at,
+                ci.updated_at,
+                w.ward_number,
+                w.ward_name,
+                l.locality_name
+            FROM civic_issues ci
+            INNER JOIN wards w
+                ON ci.ward_id = w.ward_id
+            INNER JOIN localities l
+                ON ci.locality_id = l.locality_id
+            WHERE ci.user_id = %s
+            ORDER BY ci.created_at DESC
+        """, (session["user_id"],))
+
+        issues = cursor.fetchall()
+
+        return render_template(
+            "my_civic_issues.html",
+            issues=issues
+        )
+
+    except mysql.connector.Error as error:
+
+        print("My Civic Issues Error:", error)
+
+        flash(
+            "Unable to load your civic issues. Please try again.",
+            "danger"
+        )
+
+        return redirect(url_for("dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# Program Name: Admin Civic Issue Management with Status Update Email Notification
+
+@app.route("/admin/manage-civic-issues", methods=["GET", "POST"])
+@admin_required
+def manage_civic_issues():
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        if request.method == "POST":
+
+            issue_id = request.form.get("issue_id", "").strip()
+            status = request.form.get("status", "").strip()
+            admin_remarks = request.form.get(
+                "admin_remarks", ""
+            ).strip()
+
+            allowed_statuses = [
+                "Pending",
+                "In Progress",
+                "Resolved",
+                "Rejected"
+            ]
+
+            if (
+                not issue_id.isdigit()
+                or status not in allowed_statuses
+            ):
+                flash("Invalid complaint update.", "danger")
+                return redirect(url_for("manage_civic_issues"))
+
+            # Retrieve complaint and citizen details before updating
+            cursor.execute("""
+                SELECT
+                    ci.complaint_number,
+                    ci.status,
+                    ci.admin_remarks,
+                    u.full_name,
+                    u.email
+                FROM civic_issues ci
+                INNER JOIN users u
+                    ON ci.user_id = u.user_id
+                WHERE ci.issue_id = %s
+            """, (int(issue_id),))
+
+            complaint = cursor.fetchone()
+
+            if not complaint:
+                flash("Complaint not found.", "danger")
+                return redirect(url_for("manage_civic_issues"))
+
+            previous_status = complaint["status"]
+            previous_remarks = complaint["admin_remarks"] or ""
+
+            # Update complaint status and admin remarks
+            cursor.execute("""
+                UPDATE civic_issues
+                SET status = %s,
+                    admin_remarks = %s
+                WHERE issue_id = %s
+            """, (
+                status,
+                admin_remarks,
+                int(issue_id)
+            ))
+
+            connection.commit()
+
+            # Send email if status or remarks have changed
+            if (
+                previous_status != status
+                or previous_remarks != admin_remarks
+            ):
+
+                try:
+
+                    update_date = datetime.now().strftime(
+                        "%d-%m-%Y %I:%M %p"
+                    )
+
+                    remarks_text = (
+                        admin_remarks
+                        if admin_remarks
+                        else "No additional remarks provided."
+                    )
+
+                    email_body = f"""
+Hello {complaint["full_name"]},
+
+There has been an update to your civic complaint.
+
+Complaint Details:
+
+Complaint Number: {complaint["complaint_number"]}
+
+Previous Status: {previous_status}
+
+Current Status: {status}
+
+Admin Remarks: {remarks_text}
+
+Updated On: {update_date}
+
+You can log in to the City Survey Portal to view
+your complaint details and track its progress.
+
+Thank you.
+
+Regards,
+City Survey and Management System
+"""
+
+                    send_email(
+                        complaint["email"],
+                        "City Survey - Complaint Status Update",
+                        email_body
+                    )
+
+                    print(
+                        "Complaint status update email sent to:",
+                        complaint["email"]
+                    )
+
+                    flash(
+                        "Complaint updated successfully! "
+                        "Email notification sent to the citizen.",
+                        "success"
+                    )
+
+                except Exception as email_error:
+
+                    print(
+                        "Complaint Status Email Error:",
+                        email_error
+                    )
+
+                    flash(
+                        "Complaint updated successfully, "
+                        "but the email notification could not be sent.",
+                        "warning"
+                    )
+
+            else:
+
+                flash(
+                    "No changes were made to the complaint.",
+                    "info"
+                )
+
+            return redirect(url_for("manage_civic_issues"))
+
+        # Retrieve all civic issues for admin management
+        cursor.execute("""
+            SELECT
+                ci.issue_id,
+                ci.complaint_number,
+                ci.category,
+                ci.title,
+                ci.description,
+                ci.photo,
+                ci.status,
+                ci.admin_remarks,
+                ci.created_at,
+                ci.updated_at,
+                w.ward_number,
+                w.ward_name,
+                l.locality_name,
+                u.full_name
+            FROM civic_issues ci
+            INNER JOIN wards w
+                ON ci.ward_id = w.ward_id
+            INNER JOIN localities l
+                ON ci.locality_id = l.locality_id
+            INNER JOIN users u
+                ON ci.user_id = u.user_id
+            ORDER BY ci.created_at DESC
+        """)
+
+        issues = cursor.fetchall()
+
+        return render_template(
+            "admin_manage_civic_issues.html",
+            issues=issues
+        )
+
+    except mysql.connector.Error as error:
+
+        if connection and connection.is_connected():
+            connection.rollback()
+
+        print("Admin Civic Issue Management Error:", error)
+
+        flash(
+            "Unable to manage civic issues. Please try again.",
+            "danger"
+        )
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
 # Program Name: Run City Survey Flask Application
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)

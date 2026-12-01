@@ -536,30 +536,27 @@
 
     </div>
 
+    <!-- Program Name: Citizen Feedback PDF and CSV Report Downloads -->
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+
     <!-- PDF Download -->
-    <div class="mb-4">
+    <a href="{{ url_for('download_feedback_pdf') }}"
+       class="btn btn-danger report-btn">
 
-        <a href="{{ url_for('download_feedback_pdf') }}"
-           class="btn btn-danger report-btn">
+        <i class="bi bi-file-earmark-pdf-fill me-2"></i>
+        Download Citizen Feedback PDF
 
-            <i class="bi bi-file-earmark-pdf-fill me-2"></i>
-            Download Citizen Feedback PDF
+    </a>
 
-        </a>
+    <!-- CSV Download -->
+    <a href="{{ url_for('export_citizen_feedback') }}"
+       class="btn btn-success report-btn">
 
-    </div>
+        <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>
+        Export Citizen Feedback CSV
 
-    <!-- Demonstration Notice -->
-    <div class="demo-note">
-
-        <i class="bi bi-info-circle-fill me-2"></i>
-
-        <strong>Demonstration Project:</strong>
-        This system uses fictional sample data representing Pune city.
-        It is not connected to official Pune Municipal Corporation (PMC) systems.
-
-    </div>
+    </a>
 
 </div>
-
 {% endblock %}

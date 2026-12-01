@@ -1,4 +1,3 @@
-
 <!-- Program Name: City Survey - Population Survey Management Page -->
 
 {% extends "base.html" %}
@@ -155,8 +154,10 @@
 
         <a href="{{ url_for('admin_dashboard') }}"
            class="btn btn-light mt-2">
+
             <i class="bi bi-arrow-left me-2"></i>
             Back to Dashboard
+
         </a>
 
     </div>
@@ -263,10 +264,14 @@
                     </div>
 
                     <div class="col-12 mt-4">
+
                         <button type="submit" class="btn btn-population">
+
                             <i class="bi bi-check-circle-fill me-2"></i>
                             Submit Population Survey
+
                         </button>
+
                     </div>
 
                 </div>
@@ -357,8 +362,10 @@
                                            value="{{ csrf_token() }}">
 
                                     <button type="submit" class="btn btn-sm btn-danger">
+
                                         <i class="bi bi-trash me-1"></i>
                                         Delete
+
                                     </button>
 
                                 </form>
@@ -377,6 +384,7 @@
             {% else %}
 
             <div class="text-center py-5">
+
                 <i class="bi bi-people display-4 text-secondary"></i>
 
                 <h5 class="mt-3">No Population Surveys Found</h5>
@@ -384,6 +392,7 @@
                 <p class="text-muted mb-0">
                     Add your first population survey using the form above.
                 </p>
+
             </div>
 
             {% endif %}
@@ -408,8 +417,10 @@
                     <div class="modal-header bg-primary text-white">
 
                         <h5 class="modal-title">
+
                             <i class="bi bi-pencil-square me-2"></i>
                             Edit Population Survey #{{ survey.survey_id }}
+
                         </h5>
 
                         <button type="button"
@@ -473,7 +484,7 @@
                                                 selected
                                             {% endif %}>
 
-                                            {{ age }}{% if age != "Above 60" %} Years{% else %} Years{% endif %}
+                                            {{ age }} Years
 
                                         </option>
 
@@ -584,14 +595,25 @@
 
     {% endif %}
 
-    <!-- Download Population Survey PDF Report -->
-    <div class="mb-4">
+    <!-- Program Name: Population Survey PDF and CSV Report Downloads -->
 
+    <div class="d-flex flex-wrap gap-2 mb-4">
+
+        <!-- Download PDF Report -->
         <a href="{{ url_for('download_population_pdf') }}"
            class="btn btn-danger report-btn">
 
             <i class="bi bi-file-earmark-pdf-fill me-2"></i>
             Download Population Survey PDF
+
+        </a>
+
+        <!-- Export CSV Report -->
+        <a href="{{ url_for('export_population_surveys') }}"
+           class="btn btn-success report-btn">
+
+            <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>
+            Export Population Survey CSV
 
         </a>
 
